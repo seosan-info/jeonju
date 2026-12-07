@@ -4221,7 +4221,7 @@ renderPlaces = function(){
 };
 
 /* 패치 적용 뒤 첫 화면을 새 렌더러로 다시 그린다(80개 단위·구 필터 반영) */
-try { if (typeof render === 'function') { renderTabs(); renderSubs(); render(); } } catch(e){}
+window.__jjauto = (function(){ try { renderTabs(); renderSubs(); render(); return 'ok'; } catch(e){ return 'ERR: ' + (e && e.message); } })();
 
 </script>
 </body>
