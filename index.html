@@ -4040,6 +4040,14 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
 /* 홈 화면에 추가(PWA) 설치 조건 — 서비스워커 등록. 캐시는 쓰지 않는다(sw.js 참고). */
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 
+/* 전주시 적용 패치 — 긴 상호가 카드 밖으로 넘치지 않게 줄바꿈 허용 */
+(function(){
+  const st = document.createElement('style');
+  st.textContent = '.card-id h3,.card h3,.brlist .bn,.nstop-hub,.tlist h3{overflow-wrap:anywhere;word-break:break-word}'
+    + '.subrow button .lbl{white-space:normal;line-height:1.2}';
+  document.head.appendChild(st);
+})();
+
 /* ═══════════════════════════════════════════════════════════════
    전주시 적용 패치 — ① hx 파서 보강 ② 구(완산·덕진) 서브필터
    ③ 시내버스 노선표·터미널·KTX 화면 ④ 긴 목록 80개 단위 더 보기
