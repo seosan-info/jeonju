@@ -270,26 +270,7 @@
 
     /* ── 2단계: 두 줄 넘침을 한 번에 재고 버튼을 붙인다 ── */
     function decorate(){
-      /* 검색줄 아래 '가까운순' 줄(.georow)은 완전히 들어낸다.
-         버튼(#geobtn)은 화면 밖 숨김 상자로 옮겨 클릭 리스너·위치 로직은 그대로 살려 둔다. */
-      try{
-        var gr = document.querySelector('.georow');
-        if (gr){
-          var gb = document.getElementById('geobtn');
-          if (gb){
-            var holder = document.getElementById('geoholder');
-            if (!holder){
-              holder = document.createElement('div');
-              holder.id = 'geoholder';
-              holder.style.cssText = 'position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden';
-              holder.setAttribute('aria-hidden', 'true');
-              document.body.appendChild(holder);
-            }
-            holder.appendChild(gb);
-          }
-          if (gr.parentNode) gr.parentNode.removeChild(gr);
-        }
-      }catch(e){}
+
       var list = document.getElementById('list');
       if (!list) return;
       var cards = list.querySelectorAll('article.card'), pending = [], i, p;
