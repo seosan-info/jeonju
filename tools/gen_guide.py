@@ -224,6 +224,8 @@ def _load_external(repo: Path) -> dict:
     if isinstance(meta, dict):
         out["meta"] = meta.get("meta") if isinstance(meta.get("meta"), dict) else meta
     places = rd("places.json")
+    if places is None:
+        places = rd("places-1.json")
     if isinstance(places, dict):
         places = places.get("places") or places.get("items") or []
     if not isinstance(places, list):

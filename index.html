@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>전주시 생활정보 — 시내버스 시간표·야간병원·소아과, 아이랑 갈만한곳·축제·동네 할인</title>
-<meta name="description" content="전주시(완산구·덕진구) 생활정보. 시내버스·시외버스 시간표와 실시간 도착, 주말·야간 문 여는 병원·약국·소아과, 아이랑 갈 만한 곳·실내놀이터·키즈카페, 축제·공연, 대형마트 휴무일·동네 할인까지 한눈에 확인하세요. 2026년 12월 기준. 전주 대표 나들이로 전주한옥마을·경기전·덕진공원 등이, 축제로는 2026 전주제야축제 등이 수록돼 있습니다.">
+<title>전주시 심야약국·일요일 병원·마트 휴무일·아이 나들이 생활정보 | 전주시생활정보</title>
+<meta name="description" content="전주시 심야약국·일요일 병원·마트 휴무일·아이 나들이 생활정보. 시내버스·시외버스 시간표와 실시간 도착, 주말·야간 문 여는 병원·약국·소아과, 아이랑 갈 만한 곳·실내놀이터·키즈카페, 축제·공연·전시 38건, 대형마트 휴무일·동네 할인. 전주시청에서 차로 3시간 안 아이 나들이 1,560곳(1시간 333·1~2시간 702·2~3시간 525). 2026년 12월 15일 기준.">
 <meta name="keywords" content="전주, 전주한옥마을, 경기전, 덕진공원, 오목대, 전주난장, 2026 전주제야축제, 전주 병원, 시내버스 시간표, 야간병원, 아이랑 갈만한곳, 마트 휴무일, 축제">
 <meta name="theme-color" content="#f5f6f2">
 <meta property="og:type" content="website">
-<meta property="og:title" content="전주시 심야약국·일요일 병원·마트 휴무일·아이 나들이 생활정보">
-<meta property="og:description" content="전주시 심야약국·일요일 병원·마트 휴무일·아이 나들이 생활정보. 전주시 시내버스 시간표·실시간 도착, 야간·휴일 병원·약국·소아과, 아이랑 갈 만한 곳·키즈카페, 축제·공연, 마트 할인까지 한 페이지에.">
+<meta property="og:title" content="전주시 심야약국·일요일 병원·마트 휴무일·아이 나들이 생활정보 | 전주시생활정보">
+<meta property="og:description" content="전주시 심야약국·일요일 병원·마트 휴무일·아이 나들이 생활정보. 시내버스·시외버스 시간표와 실시간 도착, 주말·야간 문 여는 병원·약국·소아과, 아이랑 갈 만한 곳·실내놀이터·키즈카페, 축제·공연·전시 38건, 대형마트 휴무일·동네 할인">
 <meta property="og:url" content="https://seosan-info.github.io/jeonju/">
 <meta property="og:site_name" content="전주시 생활정보">
 <meta property="og:image" content="https://seosan-info.github.io/jeonju/og.jpg">
@@ -21,8 +21,8 @@
 <meta property="og:locale" content="ko_KR">
 <link rel="canonical" href="https://seosan-info.github.io/jeonju/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="전주시 심야약국·일요일 병원·마트 휴무일·아이 나들이 생활정보">
-<meta name="twitter:description" content="전주시 심야약국·일요일 병원·마트 휴무일·아이 나들이 생활정보. 전주시 시내버스 시간표·실시간 도착, 야간·휴일 병원·약국·소아과, 아이랑 갈 만한 곳·키즈카페, 축제·공연, 마트 할인까지 한 페이지에.">
+<meta name="twitter:title" content="전주시 심야약국·일요일 병원·마트 휴무일·아이 나들이 생활정보 | 전주시생활정보">
+<meta name="twitter:description" content="전주시 심야약국·일요일 병원·마트 휴무일·아이 나들이 생활정보. 시내버스·시외버스 시간표와 실시간 도착, 주말·야간 문 여는 병원·약국·소아과, 아이랑 갈 만한 곳·실내놀이터·키즈카페, 축제·공연·전시 38건, 대형마트 휴무일·동네 할인">
 <meta name="twitter:image" content="https://seosan-info.github.io/jeonju/og.jpg">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1867,7 +1867,8 @@ footer .fupd{margin:0 0 7px;font-size:11.3px;line-height:1.5;color:var(--muted2)
     events: './data/events.json',
     deals:  './data/deals.json',
     kids:   './data/kids.json',
-    places: './data/places.json',
+    places1: './data/places-1.json',
+    places2: './data/places-2.json',
     parks:  './data/parks.json'
   };
   var BUS_FILE = './data/bus.json';
@@ -1918,7 +1919,7 @@ footer .fupd{margin:0 0 7px;font-size:11.3px;line-height:1.5;color:var(--muted2)
     if (started) return;
     started = true;
     window.__DATA__ = {
-      places: got.places || [],
+      places: (got.places1 || []).concat(got.places2 || []),
       kids:   got.kids   || [],
       parks:  got.parks  || [],
       events: got.events || [],
