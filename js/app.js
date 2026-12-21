@@ -1823,6 +1823,7 @@ function nsDistance(a, b, c, d){
 function nsItems(path, params){
   const q = new URLSearchParams();
   for (const k in params) if (params[k] != null) q.set(k, params[k]);
+  if (!q.has('cityCode') && typeof NS_CITY !== 'undefined' && NS_CITY) q.set('cityCode', NS_CITY);   /* TAGO 조회 cityCode 필수 — 누락 시 Worker 기본 34050(서산)로 조회됨 */
   /* 응답 없는 1개 노선이 전체를 붙잡지 않게 4.5초에 끊는다 */
   const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
   const ms = (path.indexOf('getSttnNoList') >= 0) ? 9000
@@ -3297,7 +3298,7 @@ function rlStops(rid){
   if (!rid) return Promise.resolve(null);
   const hit = RLOC.stops[rid];
   if (hit) return hit;
-  const p = fetch(RLOC.path + 'BusRouteInfoInqireService/getRouteAcctoThrghSttnList&routeId=' + encodeURIComponent(rid) + '&numOfRows=300&pageNo=1&_=' + Date.now(), { cache: 'no-store' })
+  const p = fetch(RLOC.path + 'BusRouteInfoInqireService/getRouteAcctoThrghSttnList&cityCode=' + NS_CITY + '&routeId=' + encodeURIComponent(rid) + '&numOfRows=300&pageNo=1&_=' + Date.now(), { cache: 'no-store' })
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(j => bmItems(j).map(s => ({ ord: Math.round(+s.nodeord), nm: String(s.nodenm || ''), lat: +s.gpslati, lng: +s.gpslong, id: s.nodeid }))
       .filter(s => isFinite(s.lat) && isFinite(s.lng) && isFinite(s.ord)).sort((a, b) => a.ord - b.ord))
