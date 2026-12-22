@@ -24,6 +24,11 @@ from urllib.parse import quote
 from collections import Counter, OrderedDict
 from pathlib import Path
 
+# 2026-12-22: guide 페이지에 표시할 짧은 지역명(정식 시·군·구 명칭).
+# 사이트 <title>이 "지역명 심야약국·… 생활정보 | …"처럼 키워드 꼬리 형태여도
+# guide 제목·H1·설명에는 이 지역명만 쓴다.
+REGION_LABEL = "전주시"
+
 # ────────────────────────────────────────────────────────── 기본 유틸
 def esc(s) -> str:
     return html.escape("" if s is None else str(s), quote=True)
@@ -288,6 +293,8 @@ def site_info(repo: Path, data: dict) -> dict:
     for suf in (" 생활정보", "생활정보"):
         if label.endswith(suf):
             label = label[: -len(suf)].strip()
+    if REGION_LABEL:  # 2026-12-22: 키워드 꼬리 오염 방지 — 짧은 지역명 고정
+        label = REGION_LABEL
     dm = re.search(r'<meta name="description" content="(.*?)"', src, re.S)
     about = esc(re.sub(r"\s+", " ", dm.group(1)).strip()) if dm else ""
     base = f"https://seosan-info.github.io/{repo.name}/"
@@ -426,7 +433,7 @@ class Site:
         self.info = site_info(repo, self.data)
         self.label = self.info["label"]
         self.title = self.info["title"]
-        self.display = re.split(r"\s+[—–|]\s+", self.title)[0].strip()
+        self.display = self.label + " 생활정보"
         self.about = self.info["about"]
         self.base = self.info["base"]
         self.updated = self.info["updated"]
